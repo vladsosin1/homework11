@@ -7,7 +7,9 @@ import static com.codeborne.selenide.Selenide.*;
 import static com.codeborne.selenide.Condition.*;
 
 public class YandexMain {
-
+    private final SelenideElement searchInput = $(".arrow__input[name=text]").as("Поле поиска");
+    private final SelenideElement searchButton = $(".arrow__button[type=submit]").as("Кнопка найти");
+    private final SelenideElement icon = $("svg[viewBox='0 0 26 26']").as("Красный элемент");
 
 
     @Step("Открываем страницу")
@@ -17,13 +19,12 @@ public class YandexMain {
     }
     @Step("Вводим текст")
     public YandexMain setSearchValue(String query){
-        SelenideElement searchInput = $(".arrow__input[name=text]");     // Поле поиска
+        searchInput.click();
         searchInput.setValue(query);
         return this;
     }
     @Step("Нажимаем кнопку")
     public void clickSearchButton(){
-        SelenideElement searchButton = $(".arrow__button[type=submit]");  // Кнопка найти
         searchButton.click();
     }
     @Step("Выполнить поиск")
@@ -34,7 +35,6 @@ public class YandexMain {
     }
     @Step("Проверяем красный элемент")
     public YandexMain checkRedElement(){
-        SelenideElement icon = $("svg[viewBox='0 0 26 26']");
         icon.shouldBe(visible);
         return this;
     }

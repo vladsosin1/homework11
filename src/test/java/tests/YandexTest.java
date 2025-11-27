@@ -1,12 +1,9 @@
 package tests;
 
-
 import config.TestBase;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import pages.YandexMain;
-
-
 
 
 public class YandexTest extends TestBase {

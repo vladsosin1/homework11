@@ -6,10 +6,7 @@ import io.qameta.allure.selenide.AllureSelenide;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
-
 import static com.codeborne.selenide.Selenide.*;
-
-
 
 public class TestBase {
 
@@ -32,6 +29,4 @@ public class TestBase {
     public void tearDown() {
         closeWebDriver();
     }
-
-
 }
